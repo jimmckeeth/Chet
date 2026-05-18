@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{9311894D-9827-44AE-BF53-CD04B8183553}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Chet.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="ChetCli.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Tests\ChetTests.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Chet">
+        <MSBuild Projects="Chet.dproj"/>
+    </Target>
+    <Target Name="Chet:Clean">
+        <MSBuild Projects="Chet.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Chet:Make">
+        <MSBuild Projects="Chet.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ChetCli">
+        <MSBuild Projects="ChetCli.dproj"/>
+    </Target>
+    <Target Name="ChetCli:Clean">
+        <MSBuild Projects="ChetCli.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ChetCli:Make">
+        <MSBuild Projects="ChetCli.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ChetTests">
+        <MSBuild Projects="Tests\ChetTests.dproj"/>
+    </Target>
+    <Target Name="ChetTests:Clean">
+        <MSBuild Projects="Tests\ChetTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ChetTests:Make">
+        <MSBuild Projects="Tests\ChetTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Chet;ChetCli;ChetTests"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Chet:Clean;ChetCli:Clean;ChetTests:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Chet:Make;ChetCli:Make;ChetTests:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
